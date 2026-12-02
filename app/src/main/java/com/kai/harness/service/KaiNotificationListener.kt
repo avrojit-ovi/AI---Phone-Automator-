@@ -22,6 +22,7 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import java.util.concurrent.ConcurrentHashMap
 
@@ -45,8 +46,13 @@ class KaiNotificationListener : NotificationListenerService() {
 
     private fun sweepActive() {
         val active = runCatching { activeNotifications }.getOrNull() ?: return
+        val now = System.currentTimeMillis()
         active.forEach { sbn ->
-            if (sbn != null) sbn.notification?.let { runCatching { handle(sbn, it) } }
+            // Only fresh messages: a re-bound listener must not answer the same
+            // old notification again after the app was restarted.
+            if (sbn != null && now - sbn.postTime < 2 * 60_000L) {
+                sbn.notification?.let { runCatching { handle(sbn, it) } }
+            }
         }
     }
 
@@ -93,7 +99,7 @@ class KaiNotificationListener : NotificationListenerService() {
         val key = sbn.key
         val lang = Lang.get(snapshot.language)
         // Shown on the Auto-reply screen, so a granted permission visibly works.
-        lastRead.value = LastRead(appLabel, sender, incoming, now)
+        lastReadState.value = LastRead(appLabel, sender, incoming, now)
         if (snapshot.autoReplyMode == "OFF") return
 
         scope.launch {
