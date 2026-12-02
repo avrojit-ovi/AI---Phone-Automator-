@@ -21,6 +21,20 @@ K.AI Harness is a native Android app that puts a small assistant between you and
 
 Nothing is uploaded except the request you send to your chosen model provider. API keys are encrypted with the Android Keystore, the database lives in app-private storage, and a kill switch stops every automation instantly.
 
+## Download
+
+The signed release build is committed in this repository, so you can install it without building anything:
+
+| File | Version | Size | SHA-256 |
+|---|---|---|---|
+| [`releases/KAI-Harness-1.1.0-release.apk`](releases/KAI-Harness-1.1.0-release.apk) | 1.1.0 (versionCode 2) | 13.9 MB | `c93c6e8f62659f002654f7d110b23d62f9f4a500d9e62577e34d60c8656f6f83` |
+
+```bash
+adb install -r releases/KAI-Harness-1.1.0-release.apk
+```
+
+Min SDK 26 (Android 8.0), target SDK 34, signed with the project's release key (`CN=KAI Harness`). To update an installed copy, install this APK over it — do not uninstall first, or the app's chats and automations are wiped.
+
 ## Screenshots
 
 | Setup | Chat | Automations |
@@ -142,7 +156,11 @@ Keep the same keystore for every update: Android treats a differently signed APK
 ### Install
 
 ```bash
+# build it yourself
 adb install -r app/build/outputs/apk/release/app-release.apk
+
+# or install the committed release build
+adb install -r releases/KAI-Harness-1.1.0-release.apk
 ```
 
 Then open the app, follow the setup checklist, and grant at least notification access (for replies) and the accessibility service (for automations). After changing notification access, reopen the app once so the listener rebinds — the status card tells you when it is listening.
