@@ -23,7 +23,7 @@ Nothing is uploaded except the request you send to your chosen model provider. A
 
 ## Download
 
-The signed release build is committed in this repository, so you can install it without building anything:
+**[⬇ Download K.AI Harness 1.1.0 APK](https://github.com/avrojit-ovi/AI---Phone-Automator-/releases/download/v1.1.0/KAI-Harness-1.1.0-release.apk)** — signed release build, attached to the [v1.1.0 release](https://github.com/avrojit-ovi/AI---Phone-Automator-/releases/tag/v1.1.0). A copy is also committed in this repository.
 
 | File | Version | Size | SHA-256 |
 |---|---|---|---|
