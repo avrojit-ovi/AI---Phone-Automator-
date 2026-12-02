@@ -1,0 +1,20 @@
+# Signing secrets and local SDK location
+keystore.properties
+local.properties
+keystore/
+
+# Build outputs
+/build/
+/app/build/
+.gradle/
+.kotlin/
+dist/
+
+# Local database dumps, test screenshots and logs
+dbdump/
+dbtmp/
+*.sqlite
+shot_*.png
+*.log
+.cloud-attachments/
+.freebuff/

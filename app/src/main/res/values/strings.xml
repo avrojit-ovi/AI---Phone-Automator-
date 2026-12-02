@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">K.AI Harness</string>
+    <string name="accessibility_label">K.AI Harness control</string>
+    <string name="notification_listener_label">K.AI Harness notifications</string>
+    <string name="device_admin_label">K.AI Harness device admin</string>
+
+    <string name="accessibility_description">Lets K.AI Harness open apps, tap, swipe and type. It only does what you ask for in the chat — screen data is never uploaded.</string>
+    <string name="notification_description">Reads messaging notifications to write replies in your style. Everything stays on this phone.</string>
+    <string name="device_admin_description">Used to run automations on the lock screen and to lock the screen.</string>
+</resources>

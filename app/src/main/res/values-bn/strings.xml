@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">K.AI Harness</string>
+    <string name="accessibility_label">K.AI Harness কন্ট্রোল</string>
+    <string name="notification_listener_label">K.AI Harness নোটিফিকেশন</string>
+    <string name="device_admin_label">K.AI Harness ডিভাইস অ্যাডমিন</string>
+
+    <string name="accessibility_description">K.AI Harness-কে অ্যাপ খোলা, ট্যাপ, সোয়াইপ ও লেখার অনুমতি দেয়। এই অ্যাক্সেস শুধু আপনি চ্যাটে যে কাজ করতে বলবেন, সেটাই করে — স্ক্রিনের ডেটা কোথাও পাঠানো হয় না।</string>
+    <string name="notification_description">মেসেজ অ্যাপের নোটিফিকেশন পড়ে আপনার স্টাইলে উত্তর লেখার জন্য। সব তথ্য শুধু ফোনে থাকে।</string>
+    <string name="device_admin_description">লক স্ক্রিনে অটোমেশন চালানো ও স্ক্রিন লক করার জন্য ব্যবহৃত হয়।</string>
+</resources>
