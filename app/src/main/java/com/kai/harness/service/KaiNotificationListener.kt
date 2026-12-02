@@ -35,6 +35,14 @@ class KaiNotificationListener : NotificationListenerService() {
 
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     private val recent = ConcurrentHashMap<String, Long>()
+    private val automatedMarkers = listOf(
+        "otp", "one-time", "one time password", "verification", "security code",
+        "passcode", "your code is", "do not share", "do not disclose",
+        "for security", "sequence when prompted",
+        // Android hides the body of sensitive notifications (OTPs, bank alerts),
+        // so the only text we get is this placeholder: never answer it.
+        "sensitive notification content hidden", "contents hidden", "content hidden"
+    )
 
     override fun onListenerConnected() {
         instance = this
@@ -79,6 +87,9 @@ class KaiNotificationListener : NotificationListenerService() {
         if (snapshot.killSwitch) return
         if (sbn.packageName == packageName) return
         if (sbn.packageName in snapshot.disabledApps) return
+        // Group summaries carry another conversation's text and their reply
+        // action belongs to that conversation, so answering them misfires.
+        if (notification.flags and Notification.FLAG_GROUP_SUMMARY != 0) return
 
         // Inline reply is the real capability check, so any app that offers one
         // can be answered, even if the phone scan did not recognise it.
@@ -101,6 +112,9 @@ class KaiNotificationListener : NotificationListenerService() {
         // Shown on the Auto-reply screen, so a granted permission visibly works.
         lastReadState.value = LastRead(appLabel, sender, incoming, now)
         if (snapshot.autoReplyMode == "OFF") return
+        // Codes and security alerts are machine-sent: answering them is useless
+        // and would look like the phone was compromised.
+        if (looksAutomated("$sender $incoming")) return
 
         scope.launch {
             val dao = KaiDatabase.get(context).dao()
@@ -227,6 +241,11 @@ class KaiNotificationListener : NotificationListenerService() {
         val lines = extras.getCharSequenceArray(Notification.EXTRA_TEXT_LINES)
         val raw = big ?: normal ?: lines?.joinToString(" ")
         return raw?.toString()?.trim().orEmpty()
+    }
+
+    private fun looksAutomated(text: String): Boolean {
+        val lower = text.lowercase()
+        return automatedMarkers.any { lower.contains(it) }
     }
 
     private fun appLabel(pkg: String): String = runCatching {

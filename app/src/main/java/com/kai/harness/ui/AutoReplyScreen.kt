@@ -25,6 +25,7 @@ import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -48,6 +49,13 @@ fun AutoReplyScreen(viewModel: HarnessViewModel) {
     val listening by KaiNotificationListener.connectedState.collectAsStateWithLifecycle()
     val lastRead by KaiNotificationListener.lastRead.collectAsStateWithLifecycle()
     val context = LocalContext.current
+
+    // Access is granted in the system screen, so read it again on every visit:
+    // a stale "not granted" here looked like the permission did nothing.
+    LaunchedEffect(Unit) {
+        PermissionStatus.refresh(context)
+        if (PermissionStatus.state.value.notificationAccess) viewModel.primeAutoReply()
+    }
 
     Column(
         Modifier
